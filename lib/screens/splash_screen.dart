@@ -19,7 +19,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xff3D93F8),
+      backgroundColor: Color(0xff9775FA),
       body: Center(child: Image.asset("assets/grocerilogo.png")),
     );
   }

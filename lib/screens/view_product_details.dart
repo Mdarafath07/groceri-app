@@ -163,14 +163,14 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
               ),
             ),
 
-            // Product Details
+
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Brand and Category
+
                     Row(
                       children: [
                         if (product.brand != null)
@@ -210,7 +210,7 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
                     ),
                     const SizedBox(height: 16),
 
-                    // Product Title
+
                     Text(
                       product.title ?? 'No Title',
                       style: const TextStyle(
@@ -221,10 +221,10 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
                     ),
                     const SizedBox(height: 12),
 
-                    // Rating and Stock
+
                     Row(
                       children: [
-                        // Rating
+
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
@@ -250,7 +250,7 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
                           ),
                         ),
                         const SizedBox(width: 12),
-                        // Stock
+
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
@@ -272,7 +272,7 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
                     ),
                     const SizedBox(height: 20),
 
-                    // Price Section
+
                     Row(
                       children: [
                         Text(
@@ -315,7 +315,7 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
                     ),
                     const SizedBox(height: 24),
 
-                    // Description
+
                     const Text(
                       'Description',
                       style: TextStyle(
@@ -335,7 +335,6 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
                     ),
                     const SizedBox(height: 24),
 
-                    // Product Details
                     _buildDetailSection('Product Details', [
                       if (product.sku != null) _buildDetailItem('SKU', product.sku!),
                       if (product.weight != null) _buildDetailItem('Weight', '${product.weight}g'),
@@ -347,7 +346,7 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
                         _buildDetailItem('Shipping', product.shippingInformation!),
                     ]),
 
-                    // Quantity Selector
+
                     const SizedBox(height: 24),
                     const Text(
                       'Quantity',
@@ -430,7 +429,7 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
         ),
       ),
 
-      // Add to Cart Button
+
       bottomSheet: Container(
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
@@ -445,7 +444,7 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
         ),
         child: Row(
           children: [
-            // Total Price
+
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -469,7 +468,7 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
                 ],
               ),
             ),
-            // Add to Cart Button
+
             Expanded(
               child: Container(
                 height: 56,
@@ -493,7 +492,7 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
                   child: InkWell(
                     borderRadius: BorderRadius.circular(16),
                     onTap: () {
-                      // Add to cart functionality
+
                       _showAddToCartSuccess();
                     },
                     child: const Center(
@@ -568,7 +567,7 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
         ? regularPrice - (regularPrice * discountPercentage / 100)
         : regularPrice;
 
-    // Create cart item
+
     CartItem cartItem = CartItem(
       productId: product.id!,
       title: product.title ?? 'No Name',
@@ -579,26 +578,26 @@ class _ViewProductDetailsState extends State<ViewProductDetails> {
       quantity: _quantity,
     );
 
-    // Get existing cart items
+
     List<Map<String, dynamic>> existingItems = await SharedPrefService.getCartItems();
 
-    // Check if product already exists in cart
+
     bool productExists = false;
     for (int i = 0; i < existingItems.length; i++) {
       if (existingItems[i]['productId'] == product.id) {
-        // Update quantity if product exists
+
         existingItems[i]['quantity'] += _quantity;
         productExists = true;
         break;
       }
     }
 
-    // Add new item if product doesn't exist
+
     if (!productExists) {
       existingItems.add(cartItem.toMap());
     }
 
-    // Save to SharedPreferences
+
     await SharedPrefService.saveCartItems(existingItems);
 
     ScaffoldMessenger.of(context).showSnackBar(

@@ -75,7 +75,7 @@ class _HomePageScreenState extends State<HomePageScreen> {
     );
   }
 
-  // ----------------- Drawer -----------------
+  // Drawer
   Drawer buildDrawer() {
     return Drawer(
       width: 300,
